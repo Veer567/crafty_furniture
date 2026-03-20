@@ -15,8 +15,8 @@ class ResponsiveHelpers {
   static bool isTabletLandscape(BuildContext context) =>
       isTablet(context) && isLandscape(context);
 
-  static bool isTabletPortrait(BuildContext context) =>
-      isTablet(context) && !isLandscape(context);
+  /*static bool isTabletPortrait(BuildContext context) =>
+      isTablet(context) && !isLandscape(context);*/
 
   static double w(BuildContext context, double px) {
     const baseWidth = 375.0;
@@ -49,11 +49,6 @@ class ResponsiveHelpers {
       return EdgeInsets.symmetric(
         horizontal: mediaQuery(context).width * 0.04,
         vertical: mediaQuery(context).height * 0.03,
-      );
-    } else if (isTablet(context)) {
-      return EdgeInsets.symmetric(
-        horizontal: mediaQuery(context).shortestSide * 0.05,
-        vertical: mediaQuery(context).shortestSide * 0.02,
       );
     } else {
       return EdgeInsets.symmetric(

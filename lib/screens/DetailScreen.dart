@@ -35,6 +35,8 @@ class DetailScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+
+                    //back arrow icon
                     Container(
                       padding: EdgeInsets.all(sp(10)),
                       decoration: const BoxDecoration(
@@ -52,6 +54,8 @@ class DetailScreen extends StatelessWidget {
                         ),
                       ),
                     ),
+
+                    //favourite icon
                     Container(
                       padding: EdgeInsets.all(sp(10)),
                       decoration: const BoxDecoration(
@@ -68,12 +72,13 @@ class DetailScreen extends StatelessWidget {
                 ),
                 SizedBox(height: h(8)),
 
+                //Product image
                 Align(
                   alignment: .center,
                   child: productImage(context, image: image),
                 ),
-
                 SizedBox(height: h(24)),
+
                 //title + price
                 Row(
                   mainAxisAlignment: .spaceBetween,
@@ -82,7 +87,6 @@ class DetailScreen extends StatelessWidget {
                     Text(price, style: AppTextStyle.price(context)),
                   ],
                 ),
-
                 SizedBox(height: h(24)),
 
                 //meta-data
@@ -101,7 +105,7 @@ class DetailScreen extends StatelessWidget {
                             ),
                             SizedBox(width: w(4)),
                             Text(
-                              '341 Seen',
+                              AppStrings.seen,
                               style: AppTextStyle.subtitleText(context),
                             ),
                             SizedBox(width: w(8)),
@@ -113,7 +117,7 @@ class DetailScreen extends StatelessWidget {
                             ),
                             SizedBox(width: w(4)),
                             Text(
-                              '294 Liked',
+                              AppStrings.liked,
                               style: AppTextStyle.subtitleText(context),
                             ),
                           ],
@@ -152,8 +156,8 @@ class DetailScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-
                 SizedBox(height: h(24)),
+
                 //Description
                 Text(
                   AppStrings.description,
@@ -163,12 +167,14 @@ class DetailScreen extends StatelessWidget {
                 ),
                 SizedBox(height: h(8)),
 
+                //DescriptionText
                 Text(
                   AppStrings.descriptionText,
                   style: AppTextStyle.subtitleText(context),
                 ),
                 SizedBox(height: h(21)),
 
+                //Cart card
                 Container(
                   padding: EdgeInsets.symmetric(vertical: sp(24)),
                   decoration: BoxDecoration(
@@ -189,6 +195,7 @@ class DetailScreen extends StatelessWidget {
                           ),
 
                           SizedBox(width: w(8)),
+
                           Text('04', style: AppTextStyle.subtitleText(context)),
 
                           SizedBox(width: w(8)),
@@ -209,20 +216,17 @@ class DetailScreen extends StatelessWidget {
                           Spacer(),
 
                           Text(
-                            'Total :',
+                            'Total : $price',
                             style: AppTextStyle.titleText(context),
                           ),
-                          SizedBox(width: w(1)),
-                          Text(price, style: AppTextStyle.titleText(context)),
                         ],
                       ),
+
                       SizedBox(height: h(16)),
-                      Container(
-                        width: isTablet ? w(200) : double.infinity,
+
+                      SizedBox(
+                        width: isTablet ? .maxFinite: double.infinity,
                         height: h(52),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
                         child: ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                             shape: RoundedRectangleBorder(
@@ -242,6 +246,7 @@ class DetailScreen extends StatelessWidget {
                   ),
                 ),
               ],
+
             ),
           ),
         ),
@@ -250,6 +255,8 @@ class DetailScreen extends StatelessWidget {
   }
 }
 
+
+//Product Card Widget
 Widget productImage(BuildContext context, {required String image}) {
   double w(double px) => ResponsiveHelpers.w(context, px);
   double h(double px) => ResponsiveHelpers.h(context, px);

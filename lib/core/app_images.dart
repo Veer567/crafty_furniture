@@ -23,6 +23,9 @@ class AppImages {
   static const String interestedImg2 = 'assets/images/chair.png';
   static const String popularImg1 = 'assets/images/chair modified1.png';
   static const String popularImg2 = 'assets/images/popular_chair2.png';
+  static const String dots = 'assets/images/Group 52.png';
+
+
 
   //DetailScreen
   static const String backArrow = 'assets/images/Back Arrow.png';

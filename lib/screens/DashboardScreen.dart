@@ -19,6 +19,10 @@ class _DashboardState extends State<Dashboard> {
   int _selectedNavIndex = 0;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
+  void _onNavTap(int index) {
+    setState(() => _selectedNavIndex = index);
+  }
+
   @override
   Widget build(BuildContext context) {
     double w(double px) => ResponsiveHelpers.w(context, px);
@@ -53,14 +57,14 @@ class _DashboardState extends State<Dashboard> {
                     icon: Icons.home,
                     label: AppStrings.home,
                     isSelected: _selectedNavIndex == 0,
-                    onTap: () => setState(() => _selectedNavIndex = 0),
+                    onTap: () => _onNavTap(0),
                   ),
                   _buildNavItem(
                     context,
                     icon: Icons.favorite_border,
                     label: AppStrings.favourite,
                     isSelected: _selectedNavIndex == 1,
-                    onTap: () => setState(() => _selectedNavIndex = 1),
+                      onTap: () => _onNavTap(1),
                   ),
                   SizedBox(width: w(45)),
                   _buildNavItem(
@@ -68,14 +72,14 @@ class _DashboardState extends State<Dashboard> {
                     icon: Icons.shopping_cart_outlined,
                     label: AppStrings.shopping,
                     isSelected: _selectedNavIndex == 2,
-                    onTap: () => setState(() => _selectedNavIndex = 2),
+                    onTap: () => _onNavTap(3),
                   ),
                   _buildNavItem(
                     context,
                     icon: Icons.person_outline,
                     label: AppStrings.profile,
                     isSelected: _selectedNavIndex == 3,
-                    onTap: () => setState(() => _selectedNavIndex = 3),
+                    onTap: () => _onNavTap(3),
                   ),
                 ],
               ),
@@ -113,7 +117,7 @@ class _DashboardState extends State<Dashboard> {
                       icon: Icon(Icons.menu, size: sp(24)),
                     ),
                     SizedBox(width: w(12)),
-                    Text('Crafty', style: AppTextStyle.titleText(context)),
+                    Text(AppStrings.appName, style: AppTextStyle.titleText(context)),
                   ],
                 ),
               ),
@@ -235,7 +239,7 @@ class _DashboardState extends State<Dashboard> {
                       SizedBox(height: h(8)),
                       Center(
                         child: Image.asset(
-                          'assets/images/Group 52.png',
+                          AppImages.dots,
                           width: sp(22),
                           fit: BoxFit.contain,
                         ),
@@ -316,15 +320,16 @@ class _DashboardState extends State<Dashboard> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            "Popular",
+                            AppStrings.popular,
                             style: AppTextStyle.titleText(context),
                           ),
                           Text(
-                            "View All",
+                            AppStrings.view,
                             style: AppTextStyle.viewAll(context),
                           ),
                         ],
                       ),
+
                       SizedBox(height: h(16)),
 
                       SizedBox(
@@ -410,7 +415,7 @@ class _DashboardState extends State<Dashboard> {
                   offer['subtitle']!,
                   style: AppTextStyle.titleSmall(context),
                 ),
-               Spacer(),
+                Spacer(),
                 SizedBox(
                   height: h(34),
                   child: ElevatedButton(
@@ -505,7 +510,6 @@ class _DashboardState extends State<Dashboard> {
 
     return GestureDetector(
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -525,8 +529,7 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
-  //  Outside the class — at the bottom of the file
-
+  // ── InterestedCard ─────────────────────────────────
   Widget interestedCard(
     BuildContext context, {
     required String image,
@@ -614,6 +617,7 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
+  // ── PopularCard ─────────────────────────────────
   Widget popularCard(
     BuildContext context, {
     required String image,
@@ -674,17 +678,11 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
+  // ── _buildDrawer ─────────────────────────────────
   Widget _buildDrawer(BuildContext context) {
     double w(double px) => ResponsiveHelpers.w(context, px);
     double h(double px) => ResponsiveHelpers.h(context, px);
     double sp(double px) => ResponsiveHelpers.sp(context, px);
-
-    final navItems = [
-      {'icon': Icons.home, 'label': AppStrings.home},
-      {'icon': Icons.favorite_border, 'label': AppStrings.favourite},
-      {'icon': Icons.shopping_cart_outlined, 'label': AppStrings.shopping},
-      {'icon': Icons.person_outline, 'label': AppStrings.profile},
-    ];
 
     return Drawer(
       width: w(260), //  controlled drawer width
@@ -768,19 +766,6 @@ class _DashboardState extends State<Dashboard> {
                               : FontWeight.normal,
                         ),
                       ),
-
-                      //  Active indicator bar on right
-                      if (isSelected) ...[
-                        const Spacer(),
-                        Container(
-                          width: w(4),
-                          height: h(24),
-                          decoration: BoxDecoration(
-                            color: AppColors.primary,
-                            borderRadius: BorderRadius.circular(w(2)),
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
@@ -820,7 +805,6 @@ class _DashboardState extends State<Dashboard> {
                 ),
               ),
             ),
-
             SizedBox(height: h(16)),
           ],
         ),

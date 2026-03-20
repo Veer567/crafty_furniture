@@ -2,6 +2,9 @@ class AppStrings {
 
   AppStrings._();
 
+  //SplashScreen
+  static const String appName = 'Crafty Furniture';
+
   //Onboarding Screen
   static const String text1 = 'View And Experience \n Furniture With The Help \n Of Augmented Reality ';
   static const String text2 = 'Design Your Space With \n Augmented Reality By \n Creating Room ';
@@ -13,6 +16,8 @@ class AppStrings {
 
   static const String search = 'Search Furniture';
   static const String special = 'Special Offer';
+
+
 
   static const String discount25 = '25% Discount';
   static const String discount35 = '35% Discount';
@@ -49,6 +54,9 @@ class AppStrings {
 
 static const String detailTitle = 'Ox Mathis Furniture \nModern Style' ;
 static const String detailPrice = '\$90.99 ';
+static const String seen = '341 Seen';
+static const String liked = '294 Liked';
+
 static const String description = 'Description';
 static const String descriptionText = 'The Swedish Designer Monica Forstar’s Style Is \nCharacterised By her Enternal love For New \nMaterials and Beautiful Pure Shapes.';
 

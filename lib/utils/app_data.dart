@@ -55,7 +55,7 @@ final List<Map<String, String>> popularList = [
     'price': AppStrings.popularPrice1,
   },
   {
-    'image': AppImages.popularImg2    ,
+    'image': AppImages.popularImg2,
     'title': AppStrings.popularChair1,
     'subtitle': AppStrings.popularSeller2,
     'price': AppStrings.popularPrice2,
@@ -65,5 +65,11 @@ final List<Map<String, String>> onboardingPages = [
   {'image': AppImages.img1, 'title': AppStrings.text1},
   {'image': AppImages.img2, 'title': AppStrings.text2},
   {'image': AppImages.img3, 'title': AppStrings.text3},
+];
 
+final navItems = [
+  {'icon': Icons.home, 'label': AppStrings.home},
+  {'icon': Icons.favorite_border, 'label': AppStrings.favourite},
+  {'icon': Icons.shopping_cart_outlined, 'label': AppStrings.shopping},
+  {'icon': Icons.person_outline, 'label': AppStrings.profile},
 ];

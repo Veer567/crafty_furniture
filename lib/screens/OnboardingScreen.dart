@@ -94,7 +94,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 (index) => AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   margin: EdgeInsets.symmetric(horizontal: w(4)),
-                  width: _currentPage == index ? w(20) : w(8),
+                  width: _currentPage == index ? w(16) : w(8),
                   //  active dot is wider
                   height: w(8),
                   decoration: BoxDecoration(
@@ -199,7 +199,6 @@ Widget onboardingPage(
       children: [
         //  Circular image container
         Container(
-
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: Colors.grey.shade300,

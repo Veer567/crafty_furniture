@@ -1,7 +1,10 @@
 import 'dart:async';
+import 'package:crafty/core/app_images.dart';
+import 'package:crafty/core/app_strings.dart';
 import 'package:crafty/screens/DashboardScreen.dart';
 import 'package:crafty/screens/OnboardingScreen.dart';
 import 'package:crafty/theme/app_colors.dart';
+import 'package:crafty/theme/app_text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
@@ -41,7 +44,7 @@ class _SplashscreenState extends State<Splashscreen> {
                     child: AspectRatio(
                       aspectRatio: 16 / 9,
                       child: Image.asset(
-                        'assets/images/crafty_furniture.png',
+                        AppImages.Appicon,
                         fit: BoxFit.contain,
                       ),
                     ),
@@ -50,13 +53,8 @@ class _SplashscreenState extends State<Splashscreen> {
                   SizedBox(height: 2.h),
 
                   Text(
-                    "Crafty Furniture",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18.sp,
-                      fontFamily: 'Switzer',
-                      fontWeight: FontWeight.bold,
-                    ),
+                    AppStrings.appName,
+                    style: AppTextStyle.titleMedium(context),
                   ),
                 ],
               );

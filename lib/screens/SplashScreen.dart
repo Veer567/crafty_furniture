@@ -1,6 +1,6 @@
 import 'dart:async';
-import 'package:crafty/core/app_images.dart';
-import 'package:crafty/core/app_strings.dart';
+import 'package:crafty/core/constants/app_images.dart';
+import 'package:crafty/core/constants/app_strings.dart';
 import 'package:crafty/screens/DashboardScreen.dart';
 import 'package:crafty/screens/OnboardingScreen.dart';
 import 'package:crafty/theme/app_colors.dart';
@@ -44,7 +44,7 @@ class _SplashscreenState extends State<Splashscreen> {
                     child: AspectRatio(
                       aspectRatio: 16 / 9,
                       child: Image.asset(
-                        AppImages.Appicon,
+                        AppImages.appIcon,
                         fit: BoxFit.contain,
                       ),
                     ),

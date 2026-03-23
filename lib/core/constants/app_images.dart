@@ -1,11 +1,10 @@
-import 'package:crafty/screens/DashboardScreen.dart';
 
 class AppImages {
 
   AppImages._();
 
   // Splash Screen
-  static const String Appicon = 'assets/images/crafty_furniture.png';
+  static const String appIcon = 'assets/images/crafty_furniture.png';
 
   //Onboarding Screen
   static const String img1 = 'assets/images/OnboardingChair1.png';

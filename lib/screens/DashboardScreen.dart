@@ -1,10 +1,10 @@
-import 'package:crafty/core/app_images.dart';
-import 'package:crafty/core/app_strings.dart';
+import 'package:crafty/core/constants/app_images.dart';
+import 'package:crafty/core/constants/app_strings.dart';
 import 'package:crafty/screens/DetailScreen.dart';
 import 'package:crafty/theme/app_colors.dart';
 import 'package:crafty/theme/app_text_style.dart';
-import 'package:crafty/utils/app_data.dart';
-import 'package:crafty/utils/helper.dart';
+import 'package:crafty/core/constants/app_data.dart';
+import 'package:crafty/core/helpers/helper.dart';
 import 'package:flutter/material.dart';
 
 class Dashboard extends StatefulWidget {
@@ -72,7 +72,7 @@ class _DashboardState extends State<Dashboard> {
                     icon: Icons.shopping_cart_outlined,
                     label: AppStrings.shopping,
                     isSelected: _selectedNavIndex == 2,
-                    onTap: () => _onNavTap(3),
+                    onTap: () => _onNavTap(2),
                   ),
                   _buildNavItem(
                     context,
@@ -98,7 +98,7 @@ class _DashboardState extends State<Dashboard> {
                 color: Colors.white,
               ),
             ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButtonLocation: FloatingActionButtonLocation.miniCenterDocked,
 
       body: SafeArea(
         child: Column(
@@ -111,12 +111,14 @@ class _DashboardState extends State<Dashboard> {
                 ),
                 child: Row(
                   children: [
-                    //  Hamburger button opens drawer
+                    //  button opens drawer
                     IconButton(
                       onPressed: () => _scaffoldKey.currentState?.openDrawer(),
                       icon: Icon(Icons.menu, size: sp(24)),
                     ),
+
                     SizedBox(width: w(12)),
+
                     Text(AppStrings.appName, style: AppTextStyle.titleText(context)),
                   ],
                 ),
@@ -393,16 +395,6 @@ class _DashboardState extends State<Dashboard> {
               fit: BoxFit.cover,
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(w(12)),
-              gradient: LinearGradient(
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
-                colors: [Colors.black.withOpacity(0.5), Colors.transparent],
-              ),
-            ),
-          ),
           Padding(
             padding: EdgeInsets.all(w(16)),
             child: Column(
@@ -462,6 +454,7 @@ class _DashboardState extends State<Dashboard> {
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeInOut,
         margin: EdgeInsets.only(right: w(12)),
+
         padding: EdgeInsets.symmetric(vertical: h(8), horizontal: w(16)),
         decoration: BoxDecoration(
           color: backgroundColor,
@@ -470,7 +463,6 @@ class _DashboardState extends State<Dashboard> {
             BoxShadow(
               color: Colors.black.withOpacity(0.06),
               blurRadius: 6,
-              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -496,47 +488,14 @@ class _DashboardState extends State<Dashboard> {
     );
   }
 
-  // ── _buildNavItem ─────────────────────────────────
-  Widget _buildNavItem(
-    BuildContext context, {
-    required IconData icon,
-    required String label,
-    required bool isSelected,
-    required VoidCallback onTap,
-  }) {
-    double h(double px) => ResponsiveHelpers.h(context, px);
-    double sp(double px) => ResponsiveHelpers.sp(context, px);
-    final color = isSelected ? AppColors.primary : Colors.grey;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: color, size: sp(20)),
-          SizedBox(height: h(4)),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: sp(11),
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   // ── InterestedCard ─────────────────────────────────
   Widget interestedCard(
-    BuildContext context, {
-    required String image,
-    required String name,
-    required String seller,
-    required String price,
-  }) {
+      BuildContext context, {
+        required String image,
+        required String name,
+        required String seller,
+        required String price,
+      }) {
     double w(double px) => ResponsiveHelpers.w(context, px);
     double h(double px) => ResponsiveHelpers.h(context, px);
     double sp(double px) => ResponsiveHelpers.sp(context, px);
@@ -619,12 +578,12 @@ class _DashboardState extends State<Dashboard> {
 
   // ── PopularCard ─────────────────────────────────
   Widget popularCard(
-    BuildContext context, {
-    required String image,
-    required String title,
-    required String subtitle,
-    required String price,
-  }) {
+      BuildContext context, {
+        required String image,
+        required String title,
+        required String subtitle,
+        required String price,
+      }) {
     double w(double px) => ResponsiveHelpers.w(context, px);
     double h(double px) => ResponsiveHelpers.h(context, px);
     bool isTablet = ResponsiveHelpers.isTablet(context);
@@ -677,6 +636,39 @@ class _DashboardState extends State<Dashboard> {
       ),
     );
   }
+  // ── _buildNavItem ─────────────────────────────────
+  Widget _buildNavItem(
+    BuildContext context, {
+    required IconData icon,
+    required String label,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    double h(double px) => ResponsiveHelpers.h(context, px);
+    double sp(double px) => ResponsiveHelpers.sp(context, px);
+    final color = isSelected ? AppColors.primary : Colors.grey;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: color, size: sp(20)),
+          SizedBox(height: h(4)),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontSize: sp(11),
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
 
   // ── _buildDrawer ─────────────────────────────────
   Widget _buildDrawer(BuildContext context) {

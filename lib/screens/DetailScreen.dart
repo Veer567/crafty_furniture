@@ -1,8 +1,8 @@
-import 'package:crafty/core/app_images.dart';
-import 'package:crafty/core/app_strings.dart';
+import 'package:crafty/core/constants/app_images.dart';
+import 'package:crafty/core/constants/app_strings.dart';
 import 'package:crafty/theme/app_colors.dart';
 import 'package:crafty/theme/app_text_style.dart';
-import 'package:crafty/utils/helper.dart';
+import 'package:crafty/core/helpers/helper.dart';
 import 'package:flutter/material.dart';
 
 class DetailScreen extends StatelessWidget {
@@ -126,6 +126,8 @@ class DetailScreen extends StatelessWidget {
                         Image.asset(AppImages.stars),
                       ],
                     ),
+
+                    // liked images
                     Row(
                       mainAxisAlignment: .center,
                       crossAxisAlignment: .center,

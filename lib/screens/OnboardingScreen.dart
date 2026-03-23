@@ -3,8 +3,8 @@
 import 'package:crafty/screens/DashboardScreen.dart';
 import 'package:crafty/theme/app_colors.dart';
 import 'package:crafty/theme/app_text_style.dart';
-import 'package:crafty/utils/app_data.dart';
-import 'package:crafty/utils/helper.dart';
+import 'package:crafty/core/constants/app_data.dart';
+import 'package:crafty/core/helpers/helper.dart';
 import 'package:flutter/material.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -28,6 +28,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   int _currentPage = 0;
   //Tracks which page index is showing right now
 
+
+  /*When the screen is removed from memory, the PageController must be destroyed too,
+   otherwise it keeps sitting in memory doing nothing —
+   Always dispose controllers.*/
   @override
   void dispose() {
     _pageController.dispose(); //  Always dispose controllers

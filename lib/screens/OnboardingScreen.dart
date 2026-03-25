@@ -25,9 +25,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     - Control animation speed and curve
   'final' because we create it once and never reassign it*/
 
-  int _currentPage = 0;
   //Tracks which page index is showing right now
-
+  int _currentPage = 0;
 
   /*When the screen is removed from memory, the PageController must be destroyed too,
    otherwise it keeps sitting in memory doing nothing —
@@ -51,9 +50,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _goToDashboard() {
-    Navigator.of(
-      context,
-    ).pushReplacement(MaterialPageRoute(builder: (context) => const Dashboard()));
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(builder: (context) => const Dashboard()),
+    );
   }
 
   @override
@@ -61,7 +60,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     double w(double px) => ResponsiveHelpers.w(context, px);
     double h(double px) => ResponsiveHelpers.h(context, px);
     double sp(double px) => ResponsiveHelpers.sp(context, px);
-    bool isTablet = ResponsiveHelpers.isTablet(context); 
+    bool isTablet = ResponsiveHelpers.isTablet(context);
 
     final isLastPage = _currentPage == onboardingPages.length - 1;
 
@@ -98,7 +97,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 (index) => AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   margin: EdgeInsets.symmetric(horizontal: w(4)),
-                  width: _currentPage == index ? w(16) : w(8),
+                  width: w(8),
                   //  active dot is wider
                   height: w(8),
                   decoration: BoxDecoration(
@@ -119,7 +118,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: isLastPage
                   //  Last page — full width Get Started button
                   ? SizedBox(
-                      width: isTablet ?w(200) :double.infinity,
+                      width: isTablet ? w(200) : double.infinity,
                       height: h(52),
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
@@ -160,8 +159,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         GestureDetector(
                           onTap: _onNextTap,
                           child: Container(
-                            width: isTablet ? w( 40):w(52),
-                            height:isTablet ? h( 40): h(52),
+                            width: isTablet ? w(40) : w(52),
+                            height: isTablet ? h(40) : h(52),
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               shape: BoxShape.circle,
@@ -191,6 +190,7 @@ Widget onboardingPage(
   BuildContext context, {
   required String image,
   required String title,
+
 }) {
   double w(double px) => ResponsiveHelpers.w(context, px);
   double h(double px) => ResponsiveHelpers.h(context, px);
@@ -210,14 +210,17 @@ Widget onboardingPage(
           child: ClipOval(child: Image.asset(image, fit: BoxFit.cover)),
         ),
 
-        SizedBox(height: isTablet ? h(20): h(48)),
+        SizedBox(height: isTablet ? h(20) : h(48)),
 
         // Title text
         Text(
           title,
           textAlign: TextAlign.center,
-          style: AppTextStyle.headingMedium(context).copyWith(fontWeight: FontWeight.bold),
+          style: AppTextStyle.headingMedium(
+            context,
+          ).copyWith(fontWeight: FontWeight.bold),
         ),
+
       ],
     ),
   );

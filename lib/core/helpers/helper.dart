@@ -35,7 +35,7 @@ class ResponsiveHelpers {
   static bool isPhonePortrait(BuildContext context) =>
       isPhone(context) && !isLandscape(context);
 
-  // ─── Width scaling ──────────────────────────────
+  // Width scaling
   static double w(BuildContext context, double px) {
     const baseWidth = 375.0;
 
@@ -43,12 +43,17 @@ class ResponsiveHelpers {
         ? mediaQuery(context).shortestSide  // tablet — rotation safe
         : isPhoneLandscape(context)
         ? mediaQuery(context).height    //  phone landscape — height becomes the narrow side
-        : mediaQuery(context).width;    // phone portrait — normal width
+        : mediaQuery(context).width;
 
     return px * (side / baseWidth);
   }
 
-  // ─── Height scaling ─────────────────────────────
+  // Height scaling
+
+  /*Example:  button 100px wide on a 375px screen.
+   On a 750px screen it becomes 100 × (750/375) = 200px.
+   It scales up proportionally!
+   */
   static double h(BuildContext context, double px) {
     const baseHeight = 812.0;
 
@@ -61,7 +66,7 @@ class ResponsiveHelpers {
     return px * (referenceHeight / baseHeight);
   }
 
-  // ─── Font / Icon scaling ─────────────────────────
+  // Font / Icon scaling
   static double sp(BuildContext context, double px) {
     const baseWidth = 375.0;
 
@@ -76,12 +81,12 @@ class ResponsiveHelpers {
     return px * cappedScale;
   }
 
-  // ─── Screen padding ──────────────────────────────
+  // Screen padding
   static EdgeInsets screenPadding(BuildContext context) {
     if (isTabletLandscape(context)) {
       // Wide tablet — more horizontal breathing room
       return EdgeInsets.symmetric(
-        horizontal: mediaQuery(context).width * 0.08,
+        horizontal: mediaQuery(context).width * 0.10,
         vertical: mediaQuery(context).height * 0.03,
       );
     } else if (isTabletPortrait(context)) {
@@ -101,6 +106,14 @@ class ResponsiveHelpers {
         horizontal: w(context, 24),
         vertical: h(context, 20),
       );
+    }
+  }
+
+  static EdgeInsets silverPadding(BuildContext context){
+    if (isTablet(context)){
+    return EdgeInsets.fromLTRB(w(context,100), h(context,0), w(context,100), h(context,0));
+    }else{
+      return EdgeInsets.fromLTRB(w(context,24), h(context,0), w(context,24), h(context,10));
     }
   }
 }

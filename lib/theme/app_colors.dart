@@ -7,4 +7,8 @@ class AppColors {
   static const Color orange = Color(0xffF2A666);
   static const Color primary = Color(0xff0c8a7b);
 
+  static const Color backgroundWhite = Color(0xfffafafa);
+
+  static const Color white = Colors.white;
+
 }

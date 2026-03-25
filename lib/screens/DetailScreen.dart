@@ -25,6 +25,7 @@ class DetailScreen extends StatelessWidget {
     bool isTablet = ResponsiveHelpers.isTablet(context);
 
     return Scaffold(
+      backgroundColor: AppColors.backgroundWhite,
       body: SafeArea(
         child: Padding(
           padding: ResponsiveHelpers.screenPadding(context),
@@ -41,7 +42,7 @@ class DetailScreen extends StatelessWidget {
                       padding: EdgeInsets.all(sp(10)),
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                       child: GestureDetector(
                         onTap: () {
@@ -60,7 +61,7 @@ class DetailScreen extends StatelessWidget {
                       padding: EdgeInsets.all(sp(10)),
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                       child: Image.asset(
                         AppImages.favourite,
@@ -180,7 +181,7 @@ class DetailScreen extends StatelessWidget {
                 Container(
                   padding: EdgeInsets.symmetric(vertical: sp(24)),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.white,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Column(
@@ -211,7 +212,7 @@ class DetailScreen extends StatelessWidget {
                             ),
                             child: Icon(
                               Icons.add,
-                              color: Colors.white,
+                              color: AppColors.white,
                               size: sp(20),
                             ),
                           ),
@@ -241,7 +242,7 @@ class DetailScreen extends StatelessWidget {
                             'Add to Cart',
                             style: AppTextStyle.titleSmall(context),
                           ),
-                          icon: Icon(Icons.shopping_cart, color: Colors.white),
+                          icon: Icon(Icons.shopping_cart, color : AppColors.white),
                         ),
                       ),
                     ],
@@ -274,7 +275,9 @@ Widget productImage(BuildContext context, {required String image}) {
         Positioned.fill(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(w(24)),
-            child: Image.asset(image, fit: BoxFit.contain),
+            child: Hero(
+              tag: image,
+                child: Image.asset(image, fit: BoxFit.contain)),
           ),
         ),
         Positioned(bottom: h(-1), child: Image.asset(AppImages.ellipse)),

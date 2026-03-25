@@ -45,6 +45,7 @@ final List<Map<String, String>> interestedList = [
     'seller': AppStrings.seller,
     'price': AppStrings.interestedPrice,
   },
+
 ];
 
 final List<Map<String, String>> popularList = [

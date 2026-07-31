@@ -116,183 +116,189 @@ class _DashboardState extends State<Dashboard> {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
-      body: CustomScrollView(
-        slivers: [
-          // Header: search stays pinned, welcome text collapses away.
-          SliverPersistentHeader(
-            pinned: true,
-            delegate: HomeHeaderDelegate(
-              topPadding: MediaQuery.of(context).padding.top,
-              isTablet: isTablet,
-              scaffoldKey: _scaffoldKey,
-              buildSearchBar: (ctx) => _buildSearchBar(ctx, w, h, sp),
+      body: SafeArea(
+        child: CustomScrollView(
+          slivers: [
+            // Header: search stays pinned, welcome text collapses away.
+            SliverPadding(
+              padding: ResponsiveHelpers.silverPadding(context),
+              sliver: SliverPersistentHeader(
+                pinned: true,
+                floating: true,
+                delegate: HomeHeaderDelegate(
+                  isTablet: isTablet,
+                  scaffoldKey: _scaffoldKey,
+                  buildSearchBar: (ctx) => _buildSearchBar(ctx, w, h, sp),
+                ),
+              ),
             ),
-          ),
-
-          // ── Content below the pinned search bar ───────────────────────────
-          SliverPadding(
-            padding: ResponsiveHelpers.silverPadding(context),
-            sliver:  SliverToBoxAdapter(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Special Offers
-                  Text(
-                    AppStrings.special,
-                    style: AppTextStyle.titleText(context),
-                  ),
-                  SizedBox(height: h(16)),
-
-                  _isLoading
-                      ? _shimmerSpecialOffers(context)
-                      : SizedBox(
-                          height: isTablet ? h(160) : h(137),
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: specialOffers.length,
-                            itemBuilder: (context, index) =>
-                                specialCard(context, specialOffers[index]),
-                          ),
-                        ),
-
-                  SizedBox(height: h(8)),
-                  Center(
-                    child: Image.asset(
-                      AppImages.dots,
-                      width: sp(22),
-                      fit: BoxFit.contain,
+        
+            // ── Content below the pinned search bar ───────────────────────────
+            SliverPadding(
+              padding: ResponsiveHelpers.screenPadding(context),
+              sliver:  SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Special Offers
+                    Text(
+                      AppStrings.special,
+                      style: AppTextStyle.titleText(context),
                     ),
-                  ),
-                  SizedBox(height: h(24)),
-
-                  // Category Chips
-                  _isLoading
-                      ? _shimmerChips(context)
-                      : SizedBox(
-                          height: h(44),
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: categoryChipList.length,
-                            itemBuilder: (context, index) => categoryChips(
-                              context,
-                              category: categoryChipList[index],
-                              isSelected: _selectedCategoryIndex == index,
-                              onTap: () {
-                                setState(() => _selectedCategoryIndex = index);
+                    SizedBox(height: h(16)),
+        
+                    _isLoading
+                        ? _shimmerSpecialOffers(context)
+                        : SizedBox(
+                            height: isTablet ? h(160) : h(137),
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: specialOffers.length,
+                              itemBuilder: (context, index) =>
+                                  specialCard(context, specialOffers[index]),
+                            ),
+                          ),
+        
+                    SizedBox(height: h(8)),
+                    Center(
+                      child: Image.asset(
+                        AppImages.dots,
+                        width: sp(22),
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                    SizedBox(height: h(24)),
+        
+                    // Category Chips
+                    _isLoading
+                        ? _shimmerChips(context)
+                        : SizedBox(
+                            height: h(44),
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: categoryChipList.length,
+                              itemBuilder: (context, index) => categoryChips(
+                                context,
+                                category: categoryChipList[index],
+                                isSelected: _selectedCategoryIndex == index,
+                                onTap: () {
+                                  setState(() => _selectedCategoryIndex = index);
+                                },
+                              ),
+                            ),
+                          ),
+        
+                    SizedBox(height: h(24)),
+        
+                    // Most Interested
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          AppStrings.interested,
+                          style: AppTextStyle.titleText(context),
+                        ),
+                        Text(
+                          AppStrings.view,
+                          style: AppTextStyle.viewAll(context),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: h(16)),
+                    _isLoading
+                        ? _shimmerInterestedCards(context)
+                        : SizedBox(
+                            height: isTablet ? h(270) : h(246),
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: interestedList.length,
+                              itemBuilder: (context, index) {
+                                final item = interestedList[index];
+                                return GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => DetailScreen(
+                                          image: item['image']!,
+                                          name: item['name']!,
+                                          price: item['price']!,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                  child: interestedCard(
+                                    context,
+                                    image: item['image']!,
+                                    name: item['name']!,
+                                    seller: item['seller']!,
+                                    price: item['price']!,
+                                  ),
+                                );
                               },
                             ),
                           ),
+        
+                    SizedBox(height: h(24)),
+        
+                    // Popular
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          AppStrings.popular,
+                          style: AppTextStyle.titleText(context),
                         ),
-
-                  SizedBox(height: h(24)),
-
-                  // Most Interested
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        AppStrings.interested,
-                        style: AppTextStyle.titleText(context),
-                      ),
-                      Text(
-                        AppStrings.view,
-                        style: AppTextStyle.viewAll(context),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: h(16)),
-                  _isLoading
-                      ? _shimmerInterestedCards(context)
-                      : SizedBox(
-                          height: isTablet ? h(270) : h(246),
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: interestedList.length,
-                            itemBuilder: (context, index) {
-                              final item = interestedList[index];
-                              return GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => DetailScreen(
-                                        image: item['image']!,
-                                        name: item['name']!,
-                                        price: item['price']!,
+                        Text(
+                          AppStrings.view,
+                          style: AppTextStyle.viewAll(context),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: h(16)),
+        
+                    _isLoading
+                        ? _shimmerPopularCards(context)
+                        : SizedBox(
+                            height: isTablet ? h(150) : h(110),
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: popularList.length,
+                              itemBuilder: (context, index) {
+                                final item = popularList[index];
+                                return GestureDetector(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => DetailScreen(
+                                          image: item['image']!,
+                                          name: item['title']!,
+                                          price: item['price']!,
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                },
-                                child: interestedCard(
-                                  context,
-                                  image: item['image']!,
-                                  name: item['name']!,
-                                  seller: item['seller']!,
-                                  price: item['price']!,
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-
-                  SizedBox(height: h(24)),
-
-                  // Popular
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        AppStrings.popular,
-                        style: AppTextStyle.titleText(context),
-                      ),
-                      Text(
-                        AppStrings.view,
-                        style: AppTextStyle.viewAll(context),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: h(16)),
-
-                  _isLoading
-                      ? _shimmerPopularCards(context)
-                      : SizedBox(
-                          height: isTablet ? h(150) : h(110),
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: popularList.length,
-                            itemBuilder: (context, index) {
-                              final item = popularList[index];
-                              return GestureDetector(
-                                onTap: () {
-                                  Navigator.push(
+                                    );
+                                  },
+                                  child: popularCard(
                                     context,
-                                    MaterialPageRoute(
-                                      builder: (context) => DetailScreen(
-                                        image: item['image']!,
-                                        name: item['title']!,
-                                        price: item['price']!,
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: popularCard(
-                                  context,
-                                  image: item['image']!,
-                                  title: item['title']!,
-                                  subtitle: item['subtitle']!,
-                                  price: item['price']!,
-                                ),
-                              );
-                            },
+                                    image: item['image']!,
+                                    title: item['title']!,
+                                    subtitle: item['subtitle']!,
+                                    price: item['price']!,
+                                  ),
+                                );
+                              },
+                            ),
                           ),
-                        ),
-
-                  SizedBox(height: h(32)), // bottom spacing
-                ],
+        
+                    SizedBox(height: h(32)), // bottom spacing
+                  ],
+                ),
               ),
             ),
-          ),
-        ],
+
+          ],
+        ),
       ),
     );
   }
@@ -865,7 +871,7 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
   /// Height of the OS status bar (camera notch area).
   /// Passed in via MediaQuery.of(context).padding.top from the screen.
   /// Cannot be read here directly since context is only available in build().
-  final double topPadding;
+
 
   /// Whether the device is a tablet.
   /// Used to show/hide the drawer menu icon in the header row.
@@ -880,7 +886,7 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
   final Widget Function(BuildContext) buildSearchBar;
 
   const HomeHeaderDelegate({
-    required this.topPadding,
+
     required this.isTablet,
     required this.scaffoldKey,
     required this.buildSearchBar,
@@ -888,10 +894,10 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
 
 
   /// Height of the search bar zone. Never animates — always stays the same.
-  static const double _searchAreaHeight = 68.0;
+  static const double _searchAreaHeight = 63.0;
 
   /// Profile row height when the header is fully expanded (user at top of page).
-  static const double _maxHeaderHeight = 120.0;
+  static const double _maxHeaderHeight = 100.0;
 
   /// Profile row height when the header is fully collapsed (user scrolled up).
   static const double _minHeaderHeight = 70.0;
@@ -901,20 +907,18 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
   /// Total height when fully expanded.
   /// Flutter uses this to know how far the header can grow.
   @override
-  double get maxExtent => topPadding + _maxHeaderHeight + _searchAreaHeight;
+  double get maxExtent =>   _maxHeaderHeight + _searchAreaHeight;
 
   /// Total height when fully collapsed.
   /// Flutter uses this to know the minimum the header can shrink to.
   @override
-  double get minExtent => topPadding + _minHeaderHeight + _searchAreaHeight;
+  double get minExtent => _minHeaderHeight + _searchAreaHeight;
 
   /// Tells Flutter whether to rebuild the header when a new delegate is provided.
   /// We only rebuild when topPadding or isTablet changes
   /// Normal scrolling does NOT trigger this — it only triggers build().
   @override
-  bool shouldRebuild(HomeHeaderDelegate oldDelegate) =>
-      oldDelegate.topPadding != topPadding ||
-          oldDelegate.isTablet != isTablet;
+  bool shouldRebuild(HomeHeaderDelegate oldDelegate) => oldDelegate.isTablet != isTablet;
 
   @override
   Widget build(
@@ -954,81 +958,71 @@ class HomeHeaderDelegate extends SliverPersistentHeaderDelegate {
 
           //Status bar spacer
           // Pushes all content below the OS status bar (clock, battery, notch).
-          SizedBox(height: topPadding),
+
 
           //Animated profile row
           // Height animates between 70px and 120px as the user scrolls.
           SizedBox(
             height: headerHeight, // this is what animates
-            child: Padding(
-              padding: ResponsiveHelpers.silverPadding(context),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
 
-                  // Tablet only — hamburger menu to open the Scaffold drawer.
-                  if (isTablet) ...[
-                    IconButton(
-                      onPressed: () => scaffoldKey.currentState?.openDrawer(),
-                      icon: Icon(Icons.menu, size: sp(24)),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-
-                  // Profile avatar — always fully visible, never animated.
-                  CircleAvatar(
-                    radius: sp(22),
-                    backgroundImage: AssetImage(AppImages.profile),
+                // Tablet only — hamburger menu to open the Scaffold drawer.
+                if (isTablet) ...[
+                  IconButton(
+                    onPressed: () => scaffoldKey.currentState?.openDrawer(),
+                    icon: Icon(Icons.menu, size: sp(24)),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
                   ),
-                  const SizedBox(width: 12),
-
-                  Expanded(
-                    child: Opacity(
-                      opacity: t, // 1.0 = fully visible, 0.0 = invisible
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            AppStrings.welcome,
-                            style: AppTextStyle.subtitleText(context),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            AppStrings.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis, // prevents text overflow on small screens
-                            style: AppTextStyle.titleText(context),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.white,
-                    ),
-                    child: Image.asset(AppImages.bell, width: 20, height: 20),
-                  ),
+                  const SizedBox(width: 8),
                 ],
-              ),
+
+                // Profile avatar — always fully visible, never animated.
+                CircleAvatar(
+                  radius: sp(22),
+                  backgroundImage: AssetImage(AppImages.profile),
+                ),
+                const SizedBox(width: 12),
+
+                Expanded(
+                  child: Opacity(
+                    opacity: t, // 1.0 = fully visible, 0.0 = invisible
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppStrings.welcome,
+                          style: AppTextStyle.subtitleText(context),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          AppStrings.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis, // prevents text overflow on small screens
+                          style: AppTextStyle.titleText(context),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                  ),
+                  child: Image.asset(AppImages.bell, width: 20, height: 20),
+                ),
+              ],
             ),
           ),
 
           //Search bar (pinned, never animates)
-          SizedBox(
-            height: 60,
-            child: Padding(
-              padding: ResponsiveHelpers.silverPadding(context),
-
-              child: buildSearchBar(context),
-            ),
-          ),
+          buildSearchBar(context),
 
           const SizedBox(height: 8),
         ],

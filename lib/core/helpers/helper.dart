@@ -7,6 +7,8 @@ class ResponsiveHelpers {
   static Size mediaQuery(BuildContext context) =>
       MediaQuery.of(context).size;
 
+
+
   // Is this a tablet (shortestSide >= 600 — rotation safe)
   static bool isTablet(BuildContext context) =>
       mediaQuery(context).shortestSide >= 600;
@@ -82,7 +84,7 @@ class ResponsiveHelpers {
   }
 
   // Screen padding
-  static EdgeInsets screenPadding(BuildContext context) {
+/*  static EdgeInsets screenPadding(BuildContext context) {
     if (isTabletLandscape(context)) {
       // Wide tablet — more horizontal breathing room
       return EdgeInsets.symmetric(
@@ -91,7 +93,7 @@ class ResponsiveHelpers {
       );
     } else if (isTabletPortrait(context)) {
       return EdgeInsets.symmetric(
-        horizontal: mediaQuery(context).width * 0.05,
+        horizontal: mediaQuery(context).width * 0.15,
         vertical: mediaQuery(context).height * 0.02,
       );
     } else if (isPhoneLandscape(context)) {
@@ -110,10 +112,65 @@ class ResponsiveHelpers {
   }
 
   static EdgeInsets silverPadding(BuildContext context){
-    if (isTablet(context)){
+    if (isTabletLandscape(context)){
     return EdgeInsets.fromLTRB(w(context,100), h(context,0), w(context,100), h(context,0));
-    }else{
+    }else if (isTabletPortrait(context)) {
+      return EdgeInsets.fromLTRB(w(context,50), h(context,0), w(context,50), h(context,10));
+    }
+    else{
       return EdgeInsets.fromLTRB(w(context,24), h(context,0), w(context,24), h(context,10));
     }
+  }*/
+
+  static double horizontalPadding(BuildContext context) {
+    if (isTabletLandscape(context)) return w(context, 100);
+    if (isTabletPortrait(context)) return w(context, 50);
+    return w(context, 24); // phone (portrait + landscape)
+  }
+
+  // ── Screen Padding ─────────────────────────────────────────────────────────
+  // Full padding used on regular screens (has vertical padding too).
+
+  static EdgeInsets screenPadding(BuildContext context) {
+    final horizontal = horizontalPadding(context); // ← same as silverPadding
+
+    if (isTabletLandscape(context)) {
+      return EdgeInsets.symmetric(
+        horizontal: horizontal,
+        vertical: mediaQuery(context).height * 0.03,
+      );
+    } else if (isTabletPortrait(context)) {
+      return EdgeInsets.symmetric(
+        horizontal: horizontal,
+        vertical: mediaQuery(context).height * 0.02,
+      );
+    } else if (isPhoneLandscape(context)) {
+      return EdgeInsets.symmetric(
+        horizontal: horizontal,
+        vertical: h(context, 10),
+      );
+    } else {
+      // Phone portrait
+      return EdgeInsets.symmetric(
+        horizontal: horizontal,
+        vertical: h(context, 20),
+      );
+    }
+  }
+
+  // ── Sliver Padding ─────────────────────────────────────────────────────────
+  // Used inside the SliverAppBar / SliverPersistentHeader.
+  // Same horizontal as screenPadding — no top padding, small bottom padding.
+
+  static EdgeInsets silverPadding(BuildContext context) {
+    final horizontal = horizontalPadding(context); // ← same as screenPadding
+
+    return EdgeInsets.fromLTRB(
+      horizontal,
+      0,
+      horizontal,
+      isTablet(context) ? h(context, 10) : 0,
+    );
   }
 }
+
